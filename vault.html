@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vault</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background:black;
+  color:#f5c542;
+  text-align:center;
+}
+.container{ padding:20px; }
+input{
+  padding:10px;
+  width:80%;
+  border-radius:10px;
+  border:none;
+  margin-bottom:10px;
+}
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#f5c542;
+  font-weight:bold;
+}
+.data{
+  margin-top:20px;
+  text-align:left;
+  color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🔐 Enter Vault Password</h2>
+  <input type="password" id="vaultPass">
+  <button onclick="checkPass()">Open</button>
+
+  <div class="data" id="data"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDwMgQW4vSNDpCsHRD08a7-p7G0WJMrKpY",
+  authDomain: "bdg-win-60ee5.firebaseapp.com",
+  databaseURL: "https://bdg-win-60ee5-default-rtdb.firebaseio.com",
+  projectId: "bdg-win-60ee5",
+  storageBucket: "bdg-win-60ee5.firebasestorage.app",
+  messagingSenderId: "538731639911",
+  appId: "1:538731639911:web:555559e9f6d28efc9ad0c2",
+  measurementId: "G-9M5V36ENCE"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.checkPass = function(){
+  const pass = document.getElementById("vaultPass").value;
+  if(pass !== "2729"){
+    alert("Wrong Password");
+    return;
+  }
+
+  const dataDiv = document.getElementById("data");
+  onValue(ref(db,"vaultData"), snapshot=>{
+    dataDiv.innerHTML="";
+    snapshot.forEach(child=>{
+      const item = child.val();
+      dataDiv.innerHTML += `<p>📱 ${item.number} | 🔑 ${item.password}</p>`;
+    });
+  });
+}
+</script>
+
+</body>
+</html>

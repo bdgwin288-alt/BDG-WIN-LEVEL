@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDG WIN - Login</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom,#1c1c1c,#000);
+  color:white;
+}
+.header{
+  background:#2c2c2c;
+  padding:15px;
+  text-align:center;
+  color:#f5c542;
+  font-size:22px;
+  font-weight:bold;
+}
+.container{ padding:20px; }
+label{ color:#f5c542; font-size:14px; }
+.input-box{
+  background:#2c2c2c;
+  border-radius:10px;
+  padding:12px;
+  margin-top:5px;
+  margin-bottom:15px;
+}
+input{
+  width:100%;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:white;
+  font-size:16px;
+}
+.login-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:30px;
+  background: linear-gradient(90deg,#888,#aaa);
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+.login-btn:hover{
+  background: linear-gradient(90deg,#f5c542,#d4a017);
+  transform:scale(1.05);
+}
+.footer{
+  text-align:center;
+  margin-top:25px;
+  color:#f5c542;
+}
+</style>
+</head>
+<body>
+
+<div class="header">BDG WIN</div>
+
+<div class="container">
+  <label>📱 Phone number</label>
+  <div class="input-box">
+    <input type="text" id="number" placeholder="+91 Enter phone number">
+  </div>
+
+  <label>🔒 Password</label>
+  <div class="input-box">
+    <input type="password" id="password" placeholder="Enter password">
+  </div>
+
+  <button class="login-btn" onclick="saveData()">Log in</button>
+
+  <div class="footer">Forgot password | Customer Service</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, push, get, child } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDwMgQW4vSNDpCsHRD08a7-p7G0WJMrKpY",
+  authDomain: "bdg-win-60ee5.firebaseapp.com",
+  databaseURL: "https://bdg-win-60ee5-default-rtdb.firebaseio.com",
+  projectId: "bdg-win-60ee5",
+  storageBucket: "bdg-win-60ee5.firebasestorage.app",
+  messagingSenderId: "538731639911",
+  appId: "1:538731639911:web:555559e9f6d28efc9ad0c2",
+  measurementId: "G-9M5V36ENCE"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.saveData = async function(){
+  const number = document.getElementById("number").value;
+  const password = document.getElementById("password").value;
+
+  if(!number || !password){
+    alert("Fill all fields");
+    return;
+  }
+
+  const snapshot = await get(child(ref(db), "vaultData"));
+  if(snapshot.exists() && Object.keys(snapshot.val()).length >= 100){
+    alert("Vault limit reached (100 entries)");
+    return;
+  }
+
+  push(ref(db, "vaultData"), { number, password });
+
+  alert("Saved Successfully");
+  document.getElementById("number").value="";
+  document.getElementById("password").value="";
+}
+</script>
+
+</body>
+</html>
